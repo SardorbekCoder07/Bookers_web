@@ -41,7 +41,7 @@ const TimePicker: React.FC<TimePickerProps> = ({ label = "Время прове�
     };
 
     const handleHourClick = (hour: TimeOption) => {
-        const minuteToSet = eventTime.minute ? eventTime.minute : minutes[0].name; // Minut nomini saqlash
+        const minuteToSet = eventTime.minute >= 0 ? eventTime.minute : minutes[0].name; // Minut nomini saqlash
         setEventTime({ ...eventTime, hour: hour.name, minute: minuteToSet }); // Soat nomini saqlash
         setIsOpen(true);
 
@@ -74,7 +74,7 @@ const TimePicker: React.FC<TimePickerProps> = ({ label = "Время прове�
                         type="text"
                         readOnly
                         value={
-                            eventTime.hour && eventTime.minute
+                            eventTime.hour > 0 && eventTime.minute >= 0
                                 ? `${eventTime.hour} ч. ${eventTime.minute} мин.`
                                 : "Выберите время"
                         }
@@ -82,6 +82,7 @@ const TimePicker: React.FC<TimePickerProps> = ({ label = "Время прове�
                         className="bg-[#B9B9C9] border text-gray-900 text-sm rounded-lg focus:ring-[#9C0B35] focus:border-[#9C0B35] block w-full p-2.5"
                     />
                     <button
+                        type="button"
                         onClick={toggleDropdown}
                         className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-900"
                     >
